@@ -10,7 +10,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { formatDisplayDate } from "@/lib/date-format";
+import { chartDateFormatter } from "@/lib/date-format";
 import { healthValueFormat } from "@/lib/health-metrics";
 import { formatDateSpan, formatValueRange } from "@/lib/series-summary";
 import type { BiomarkerTrendPoint, VocabularyEntry } from "@/types/bloodwork";
@@ -23,11 +23,14 @@ export type TrendState =
 function buildChartData(
   points: BiomarkerTrendPoint[],
 ): { date: string; value: number }[] {
+  if (!points.length) return [];
+  const format = chartDateFormatter(
+    Date.parse(points[0].date),
+    Date.parse(points[points.length - 1].date),
+    true,
+  );
   return points.map((point) => ({
-    date: formatDisplayDate(point.date, {
-      month: "short",
-      year: "2-digit",
-    }),
+    date: format(Date.parse(point.date)),
     value: point.value,
   }));
 }
@@ -186,7 +189,7 @@ export function TrendPanel({
                   <span className="flex-1">
                     {trend.kind === "error"
                       ? `Could not load ${entry.label}.`
-                      : `No ${entry.label} results in the last 12 months.`}
+                      : `No ${entry.label} results available.`}
                   </span>
                   {trend.kind === "error" && (
                     <button

@@ -20,3 +20,30 @@ export function formatDisplayDate(
     dateOnly ? { ...options, timeZone: "UTC" } : options,
   );
 }
+
+const month = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  timeZone: "UTC",
+});
+const monthDay = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+export function chartDateFormatter(
+  first: number,
+  last: number,
+  showYear = false,
+  monthly = false,
+) {
+  const includeYear =
+    showYear ||
+    new Date(first).getUTCFullYear() !== new Date(last).getUTCFullYear();
+  const compact = monthly || (includeYear && last - first >= 180 * 86400000);
+  return (time: number) => {
+    const date = new Date(time);
+    const label = (compact ? month : monthDay).format(date);
+    return includeYear ? label + " ’" + date.toISOString().slice(2, 4) : label;
+  };
+}

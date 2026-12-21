@@ -1,6 +1,8 @@
+import { Readable } from "node:stream";
 import { describe, expect, it } from "vitest";
 
 import {
+  parseHealth,
   aggregateRecords,
   deduplicateIntervals,
   deriveLabel,
@@ -207,5 +209,36 @@ describe("deduplicateIntervals", () => {
 
   it("returns 0 for empty input", () => {
     expect(deduplicateIntervals([])).toBe(0);
+  });
+});
+
+describe("Apple Health streaming import", () => {
+  const record =
+    '<Record type="HKQuantityTypeIdentifierBodyMass" unit="kg" startDate="2026-04-04 10:00:00 +0200" endDate="2026-04-04 10:00:00 +0200" value="70"/>';
+  const allowed = new Map([["body_mass", "kg"]]);
+  it("only imports approved metrics", async () => {
+    const input = Readable.from([
+      "<HealthData>\n",
+      record + "\n",
+      record.replace("BodyMass", "LeanBodyMass") + "\n",
+      "</HealthData>",
+    ]);
+    const result = await parseHealth(input, allowed);
+    expect(result.metrics).toEqual([
+      { metric: "body_mass", unit: "kg", date: "2026-04-04", value: 70 },
+    ]);
+  });
+  it("rejects a truncated export", async () => {
+    await expect(parseHealth(Readable.from([record]), allowed)).rejects.toThrow(
+      "Incomplete",
+    );
+  });
+  it("rejects a unit change", async () => {
+    await expect(
+      parseHealth(
+        Readable.from([record.replace('unit="kg"', 'unit="lb"')]),
+        allowed,
+      ),
+    ).rejects.toThrow("Unexpected unit");
   });
 });

@@ -51,76 +51,6 @@ export interface Measurement extends Schema.Schema.Type<typeof Measurement> {
   readonly _schemaModel?: never;
 }
 
-export const BloodworkReading = Schema.Struct({
-  date: Schema.String,
-  source: Schema.String,
-  measurements: Schema.mutable(Schema.Array(Measurement)),
-}).annotate({ identifier: "BloodworkReading" });
-export interface BloodworkReading extends Schema.Schema.Type<
-  typeof BloodworkReading
-> {
-  readonly _schemaModel?: never;
-}
-
-export const ReadingWithMeasurements = Schema.Struct({
-  id: Schema.String,
-  date: Schema.String,
-  source: Schema.String,
-  measurements: Schema.mutable(Schema.Array(Measurement)),
-}).annotate({ identifier: "ReadingWithMeasurements" });
-export interface ReadingWithMeasurements extends Schema.Schema.Type<
-  typeof ReadingWithMeasurements
-> {
-  readonly _schemaModel?: never;
-}
-
-export const LatestPanel = Schema.Struct({
-  date: Schema.String,
-  source: Schema.String,
-}).annotate({ identifier: "LatestPanel" });
-export interface LatestPanel extends Schema.Schema.Type<typeof LatestPanel> {
-  readonly _schemaModel?: never;
-}
-
-export const LabOverview = Schema.Struct({
-  latestPanel: Schema.NullOr(LatestPanel),
-  latestMeasurements: Schema.mutable(Schema.Array(Measurement)),
-  panelCount: Schema.Number,
-}).annotate({ identifier: "LabOverview" });
-export interface LabOverview extends Schema.Schema.Type<typeof LabOverview> {
-  readonly _schemaModel?: never;
-}
-
-export const ReadingSummary = Schema.Struct({
-  id: Schema.String,
-  date: Schema.String,
-  source: Schema.String,
-  measurementCount: Schema.Number,
-}).annotate({ identifier: "ReadingSummary" });
-export interface ReadingSummary extends Schema.Schema.Type<
-  typeof ReadingSummary
-> {
-  readonly _schemaModel?: never;
-}
-
-export const ReadingCursor = Schema.Struct({
-  date: Schema.String,
-  id: Schema.String,
-}).annotate({ identifier: "ReadingCursor" });
-export interface ReadingCursor extends Schema.Schema.Type<
-  typeof ReadingCursor
-> {
-  readonly _schemaModel?: never;
-}
-
-export const ReadingPage = Schema.Struct({
-  entries: Schema.mutable(Schema.Array(ReadingSummary)),
-  nextCursor: Schema.NullOr(ReadingCursor),
-}).annotate({ identifier: "ReadingPage" });
-export interface ReadingPage extends Schema.Schema.Type<typeof ReadingPage> {
-  readonly _schemaModel?: never;
-}
-
 export const BiomarkerTrendPoint = Schema.Struct({
   date: Schema.String,
   value: Schema.Number,
@@ -159,27 +89,6 @@ export interface SupplementChangelog extends Schema.Schema.Type<
   readonly _schemaModel?: never;
 }
 
-export const ChangelogCursor = Schema.Struct({
-  date: Schema.String,
-  createdAt: Schema.String,
-  id: Schema.String,
-}).annotate({ identifier: "ChangelogCursor" });
-export interface ChangelogCursor extends Schema.Schema.Type<
-  typeof ChangelogCursor
-> {
-  readonly _schemaModel?: never;
-}
-
-export const ChangelogPage = Schema.Struct({
-  entries: Schema.mutable(Schema.Array(SupplementChangelog)),
-  nextCursor: Schema.NullOr(ChangelogCursor),
-}).annotate({ identifier: "ChangelogPage" });
-export interface ChangelogPage extends Schema.Schema.Type<
-  typeof ChangelogPage
-> {
-  readonly _schemaModel?: never;
-}
-
 export const HealthMetric = Schema.Struct({
   date: Schema.String,
   metric: Schema.String,
@@ -208,66 +117,5 @@ export const HealthData = Schema.Struct({
   configs: Schema.mutable(Schema.Array(HealthMetricConfig)),
 }).annotate({ identifier: "HealthData" });
 export interface HealthData extends Schema.Schema.Type<typeof HealthData> {
-  readonly _schemaModel?: never;
-}
-
-export const DashboardSnapshot = Schema.Struct({
-  vocabulary: Schema.mutable(Schema.Array(VocabularyEntry)),
-  labs: LabOverview,
-  supplements: Schema.mutable(Schema.Array(Supplement)),
-}).annotate({ identifier: "DashboardSnapshot" });
-export interface DashboardSnapshot extends Schema.Schema.Type<
-  typeof DashboardSnapshot
-> {
-  readonly _schemaModel?: never;
-}
-
-export const ExtractedVariable = Schema.Struct({
-  label: Schema.String,
-  value: Schema.Number,
-  unit: Schema.String,
-}).annotate({ identifier: "ExtractedVariable" });
-export interface ExtractedVariable extends Schema.Schema.Type<
-  typeof ExtractedVariable
-> {
-  readonly _schemaModel?: never;
-}
-
-export const MappedVariable = Schema.Struct({
-  label: Schema.String,
-  originalValue: Schema.Number,
-  originalUnit: Schema.String,
-  vocabularyKey: Schema.String,
-  convertedValue: Schema.Number,
-  convertedUnit: Schema.String,
-  isNew: Schema.Boolean,
-  referenceRange: Schema.optional(ReferenceRange),
-}).annotate({ identifier: "MappedVariable" });
-export interface MappedVariable extends Schema.Schema.Type<
-  typeof MappedVariable
-> {
-  readonly _schemaModel?: never;
-}
-
-export const ResearchEntry = Schema.Struct({
-  vocabularyKey: Schema.String,
-  label: Schema.String,
-  unit: Schema.String,
-  referenceRange: ReferenceRange,
-}).annotate({ identifier: "ResearchEntry" });
-export interface ResearchEntry extends Schema.Schema.Type<
-  typeof ResearchEntry
-> {
-  readonly _schemaModel?: never;
-}
-
-export const ResearchedEntry = Schema.Struct({
-  vocabularyKey: Schema.String,
-  description: Schema.String,
-  referenceRange: ReferenceRange,
-}).annotate({ identifier: "ResearchedEntry" });
-export interface ResearchedEntry extends Schema.Schema.Type<
-  typeof ResearchedEntry
-> {
   readonly _schemaModel?: never;
 }

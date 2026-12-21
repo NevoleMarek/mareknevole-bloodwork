@@ -1,28 +1,15 @@
-import { connection } from "next/server";
-import * as Effect from "effect/Effect";
-
+import { Suspense } from "react";
 import { ChangelogList } from "@/components/dashboard/changelog-list";
 import { HealthGrid } from "@/components/dashboard/health-grid";
 import { MetricsSection } from "@/components/dashboard/metrics-section";
 import { SectionNav } from "@/components/dashboard/section-nav";
 import { SupplementTable } from "@/components/dashboard/supplement-table";
 import { formatDisplayDate } from "@/lib/date-format";
-import { provideAppLayer, runAppEffect } from "@/lib/effect/run";
-import { Dashboard } from "@/lib/effect/services";
+import { vocabulary, panels, supplements, health } from "@/lib/public-data";
 
-export default async function Home() {
-  await connection();
-
-  const { vocabulary, labs, supplements } = await runAppEffect(
-    provideAppLayer(
-      Effect.gen(function* () {
-        const dashboard = yield* Dashboard;
-        return yield* dashboard.getDashboard();
-      }),
-    ),
-  );
-
-  const latest = labs.latestPanel;
+export default function Home() {
+  const latest = panels[0];
+  const measurements = panels.flatMap((panel) => panel.measurements);
   const latestDate = latest
     ? formatDisplayDate(latest.date, {
         month: "short",
@@ -34,7 +21,7 @@ export default async function Home() {
   const allMetrics = vocabulary
     .filter((e) => e.visible)
     .flatMap((entry) => {
-      const measurement = labs.latestMeasurements.find(
+      const measurement = measurements.find(
         (candidate) => candidate.vocabularyKey === entry.key,
       );
       if (!measurement) return [];
@@ -65,95 +52,35 @@ export default async function Home() {
       id="main-content"
       className="mx-auto w-full max-w-[1180px] px-4 pt-4 pb-16 sm:px-6 md:pt-6 lg:px-8 lg:pb-24"
     >
-      <header className="surface-elevated relative overflow-hidden px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-11">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -right-20 h-80 w-80 rounded-full bg-emerald-200/30 blur-3xl"
-        />
-        <div className="relative">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="eyebrow">Personal health record</p>
-              <p className="mt-1 text-sm font-semibold tracking-[-0.01em] text-zinc-700 uppercase">
-                Bloodwork
-              </p>
-            </div>
-            <a
-              href="https://mareknevole.com"
-              className="button-secondary gap-1.5"
-            >
-              Marek Nevole <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div className="mt-12 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-            <div>
-              <h1 className="max-w-3xl text-[clamp(2.8rem,7vw,5.8rem)] leading-[0.94] font-semibold tracking-[-0.065em] text-zinc-950">
-                Health,
-                <br />
-                in context.
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
-                A living record of lab results, daily health signals, and the
-                decisions connecting them.
-              </p>
-            </div>
-
-            <dl className="grid grid-cols-2 gap-2 rounded-3xl border border-white/70 bg-white/68 p-2 shadow-sm backdrop-blur-xl">
-              <div className="rounded-2xl bg-white px-4 py-3.5">
-                <dt className="text-muted text-xs font-semibold tracking-[0.08em] uppercase">
-                  Latest panel
-                </dt>
-                <dd className="data-value mt-1.5 text-lg font-semibold tracking-tight text-zinc-950">
-                  {latestDate || "No data"}
-                </dd>
-              </div>
-              <div className="rounded-2xl bg-white px-4 py-3.5">
-                <dt className="text-muted text-xs font-semibold tracking-[0.08em] uppercase">
-                  Biomarkers
-                </dt>
-                <dd className="data-value mt-1.5 text-lg font-semibold tracking-tight text-zinc-950">
-                  {allMetrics.length}
-                </dd>
-              </div>
-              <div className="rounded-2xl bg-white px-4 py-3.5">
-                <dt className="text-muted text-xs font-semibold tracking-[0.08em] uppercase">
-                  Lab panels
-                </dt>
-                <dd className="data-value mt-1.5 text-lg font-semibold tracking-tight text-zinc-950">
-                  {labs.panelCount}
-                </dd>
-              </div>
-              <div className="rounded-2xl bg-white px-4 py-3.5">
-                <dt className="text-muted text-xs font-semibold tracking-[0.08em] uppercase">
-                  Active stack
-                </dt>
-                <dd className="data-value mt-1.5 text-lg font-semibold tracking-tight text-zinc-950">
-                  {supplements.length}
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="mt-12 grid gap-5 border-t border-zinc-900/8 pt-7 text-[0.9rem] leading-7 text-zinc-600 md:grid-cols-2 md:gap-10">
-            <p>
-              This dashboard exists because better decisions come from better
-              data, and better data starts with putting everything in one place,
-              structured and accessible. When consistently collecting the data,
-              the patterns become impossible to ignore. In an age where language
-              models can reason over years of personal data, every month of
-              structured collection is an investment that compounds into
-              sharper, earlier, more informed decisions.
-            </p>
-            <p>
-              It&apos;s public because the upside is shared. If seeing this
-              inspires you to take your own measurements more seriously, or to
-              build something like it, then openness costs nothing and creates
-              something. We obsess over data collection in professional settings
-              because it works. There&apos;s no reason not to apply that same
-              discipline to the thing that matters most.
-            </p>
-          </div>
+      <header className="surface-elevated px-5 py-6 sm:px-9 sm:py-9">
+        <div className="flex items-start justify-between gap-2">
+          <h1 className="text-[clamp(2rem,9vw,4rem)] leading-[1.15] font-semibold tracking-[-0.05em]">
+            Bloodwork
+          </h1>
+          <a
+            href="https://mareknevole.com"
+            aria-label="Back to mareknevole.com"
+            className="text-accent inline-flex min-h-11 shrink-0 touch-manipulation items-center gap-1.5 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-zinc-800"
+          >
+            <span aria-hidden="true">←</span>
+            <span>
+              Back<span className="hidden sm:inline"> to mareknevole.com</span>
+            </span>
+          </a>
+        </div>
+        <div className="mt-5 grid gap-4 text-base leading-7 text-pretty text-zinc-700 md:grid-cols-2 md:gap-9">
+          <p>
+            I built Bloodwork to keep my lab results, daily health measurements,
+            and supplement history in one place I control. AI is getting better
+            at analyzing data, but it can’t go back and collect it for me. I’m
+            starting now so I can use AI to spot patterns across years of my own
+            data and make more informed decisions about my health.
+          </p>
+          <p>
+            I’m sharing this to give you a window into how I think about my
+            health. If you want your own version, you can point your AI agent at
+            this site and tell it what you’d like to track.
+          </p>
         </div>
       </header>
 
@@ -180,9 +107,19 @@ export default async function Home() {
             <p className="eyebrow">Daily signals</p>
             <h2 className="mt-2">Health trends</h2>
           </div>
-          <p>Context beyond a single lab result.</p>
+          <p>
+            {health.metrics.length
+              ? "Through " +
+                formatDisplayDate(
+                  health.metrics[health.metrics.length - 1].date,
+                  { month: "short", day: "numeric", year: "numeric" },
+                )
+              : "No health data"}
+          </p>
         </div>
-        <HealthGrid />
+        <Suspense fallback={<p>Loading health trends…</p>}>
+          <HealthGrid />
+        </Suspense>
       </section>
 
       <section id="supplements" className="scroll-mt-32 pt-20">
@@ -210,11 +147,6 @@ export default async function Home() {
           <ChangelogList />
         </div>
       </section>
-
-      <footer className="text-muted mt-20 flex flex-col gap-2 border-t border-zinc-900/8 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-        <p>Personal tracking, not clinical guidance.</p>
-        <p>Built and maintained by Marek Nevole.</p>
-      </footer>
     </main>
   );
 }

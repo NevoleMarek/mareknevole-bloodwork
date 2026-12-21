@@ -1,64 +1,45 @@
-# bloodwork.mareknevole.com
+# Bloodwork
 
-Public dashboard for personal blood work, supplements, and health metrics, with password-protected administration.
+A static Next.js dashboard for bloodwork.mareknevole.com. Bun builds HTML, JavaScript and JSON into `out/`. Cloudflare serves those files through Alchemy's `Cloudflare.Website.StaticSite`. There is no request-time database, API server, login or admin page.
 
-## Run locally
+## Develop and verify
 
-Use Bun (CI uses 1.4.0). [Next.js development](next.config.ts) loads local Cloudflare bindings from [wrangler.dev.jsonc](wrangler.dev.jsonc); initialize its local D1 database before opening the dashboard.
-
-```bash
-bun install
-bun run db:migrate # applies db/migrations to local D1 only
-bun run dev # http://localhost:3000
+```sh
+bun install --frozen-lockfile
+bun run dev
+bun run check:full
 ```
 
-The empty database is enough to start. To sign in at `/admin`, create a local `.dev.vars` file beside `wrangler.dev.jsonc` containing `ADMIN_PASSWORD=<your-local-password>`. Add `GEMINI_API_KEY=<your-key>` only for AI extraction, mapping, and research; those requests use the external Gemini service and may incur charges. Restart the dev server after changing bindings.
+The full check runs formatting, lint, TypeScript, Vitest, the production export and a comparison of the exported health and trend files against the public data. Serve only `out/` for a production preview.
 
-Keep `.dev.vars` out of Git: add `.dev.vars` to the local exclude file located by `git rev-parse --git-path info/exclude` before creating it. The repository does not currently ignore that filename. Ordinary `.env*` values are not forwarded into OpenNext's local Cloudflare bindings. See [runtime configuration](lib/effect/config.ts) for required values by operation.
+## Update the dashboard
 
-The optional `db:seed` script only prints SQL from the existing JSON data; it does not apply it. Review [the generator](db/migrate.ts) before importing data. [Migrations](db/migrations) are the schema source; the local Wrangler config is not a production deployment manifest.
+Everything in this repository is intended for public review. Never copy a private backup, source PDF, Apple archive or credentials into the repository. Review every added health value before publishing. Removing a value later does not remove it from Git history.
 
-## Check changes
+- Add a dated panel to `data/readings.json` using keys from `data/vocabulary.json`. Include only approved blood measurements. Exclude all urine chemistry and microscopy results, including sediment counts. Check units, ranges and status against the source. Keep original reports outside this repository.
+- The dashboard uses the latest result for each biomarker and includes all visible panel dates in its chart. Health windows end on the latest imported day.
+- Keep active supplements in `data/supplements.json` and add dated changes to `data/changelog.json` in newest-first order.
+- Use the existing public configuration in `data/health.json` as the allowlist. The importer skips other Apple Health types, aggregates locally, adds missing date/metric pairs and reports differing existing values without replacing them. Review conflicts separately. Use `--append-only` to skip backfills through the last date in the dashboard when an export shifts historical dates. This also preserves any partial values on the last import day. The ZIP reader expects the Apple archive layout with a nested export.xml. An extracted export.xml also works.
 
-```bash
-bun run check # read-only format check, lint, typecheck, and tests
-
-# Optional release check: also builds the OpenNext Worker and verifies artifacts.
-# bun run check:full
+```sh
+bun run import:health ~/Downloads/export.zip
+bun run import:health ~/Downloads/export.zip --append-only --apply
+git diff -- data/health.json
+bun run check:full
 ```
 
-Checks run sequentially and stop at the first failure. [Deployment verification](scripts/verify-deployment.ts) checks the Worker, server handler, assets, and cache artifacts. See [package scripts](package.json) for individual checks and explicit formatting or lint fixes.
+## Sleep stages, active energy and workouts
 
-## Understand data access
+Use a complete Apple Health export. Preview with `bun run import:activity ~/Downloads/export.zip`. Run again with `--apply` to replace only `data/activity.json`. Check the first and last dates and row counts before replacing a longer history. The Health section loads this data on demand. Only dates, rounded stage durations, active calories and workout sport and duration are included. Keep the ZIP outside the repository.
 
-Dashboard data is public, including health metrics, biomarker trends, and the changelog. These reads and `/api/openapi.json` are accessible to any network client. Visibility settings are publication decisions: keep sensitive information out of public dashboard fields and changelog entries.
+Sleep stages are assigned to a wake date using noon-to-noon local days. Period averages include recorded nights or days only. Stage totals can differ from the older total-sleep series, which groups by sample start date. Active energy uses the highest rate across overlapping intervals, excludes intervals without duration and omits the incomplete export day. These estimates can differ from Apple Health's device prioritization. Workouts use the recorded duration and start date. Charts show calendar weeks starting Monday or calendar months, clipped at the selected period boundaries.
 
-Reading management/export, vocabulary, supplements, health administration, changelog writes, and AI import workflows require a valid `bloodwork-session` cookie. Login and logout are unauthenticated session endpoints. The [API contract](lib/effect/api.ts) defines exact routes, schemas, and authentication requirements; [API handlers](lib/effect/api-server.ts) enforce them.
+## Rollout and rollback
 
-There is one administrator password and no per-user roles. [Authentication](lib/effect/services.ts) validates signed HMAC tokens with a seven-day expiry. Cookies are HttpOnly, SameSite=Strict, and Secure outside development. [Next middleware](middleware.ts) checks cookie presence for admin navigation; API middleware validates the session itself. Same-origin browser requests are a convention, not an access restriction.
+Production uses a separate Alchemy stack named `BloodworkStatic` and a Worker named `bloodwork-static`. Keep the old stack and its D1 and KV resources intact. Before first cutover, check for changes since the private D1 backup and reconcile any new rows. Review the Cloudflare plan with `bun run plan:production`. Confirm the existing custom domain can transfer to the new Worker. Do not destroy the previous stack to release the domain.
 
-The app provides no API rate limiting, origin allowlist, or client-specific revocation. Add edge controls if needed. Mutations have no idempotency keys or automatic retries; concurrent edits can return `409 Conflict` and require reloading before retrying.
+The main branch deployment workflow uses the Cloudflare account ID and API token. Publishing the branch exposes the checked-in JSON. After approval and deployment, verify the custom domain, health JSON and trend files. To roll back, reassign the domain to the original bloodwork Worker with its existing bindings.
 
-## Deploy
+## Chart trends
 
-[Alchemy](alchemy.run.ts) owns the OpenNext Worker, D1 migrations, cache bindings, secrets, and production domain. Supply `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `ADMIN_PASSWORD`, and `GEMINI_API_KEY` in the deployment environment.
-
-```bash
-# Requires Cloudflare credentials: builds and verifies artifacts, then plans prod.
-# bun run plan:production
-
-# First production migration only: review the plan and resource identities below.
-# bun alchemy deploy --stage prod --adopt
-
-# Later releases: runs the full check and publishes to production.
-# bun run deploy:production
-```
-
-Before the first adoption, confirm ownership of Worker `bloodwork` and domain `bloodwork.mareknevole.com`, plus the existing resources:
-
-| Resource               | Existing identity                      |
-| ---------------------- | -------------------------------------- |
-| D1 `bloodwork-db`      | `59c89aab-650f-4814-9182-dc6691e74237` |
-| KV `NEXT_INC_CACHE_KV` | `3ce48886bf744930a9e9114f7c707019`     |
-
-The [production build](scripts/build-production-opennext.ts) prepares the Worker and remote cache before publication. Unlike `deploy:production`, `plan:production` does not run the source check suite. Confirm adoption has completed before enabling automated releases: the [production workflow](.github/workflows/deploy-production.yml) checks and deploys pushes to `main`, with the account ID variable and three secrets from GitHub's `production` environment.
+The 1M, 6M and 1Y views use trailing 30-calendar-day averages. ALL uses 60 days. Each window can use earlier observations beyond the visible start. Missing measurements are excluded, with a minimum of three recorded days per window and a full window of history. Arrows compare the last two complete 30-day blocks before the export date. Workout averages use the same trailing window for sessions or minutes, scaled to seven days for weekly bars or 30 days for monthly bars. Days without logged workouts contribute zero.

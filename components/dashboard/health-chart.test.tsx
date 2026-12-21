@@ -35,6 +35,7 @@ describe("HealthChart", () => {
       screen.getByRole("img").querySelector('[tabindex]:not([tabindex="-1"])'),
     ).toBeNull();
     expect(container.querySelectorAll(".recharts-line")).toHaveLength(1);
+    expect(screen.queryByText("30-day average")).toBeNull();
   });
   it("formats readings and axis ticks for display", () => {
     const steps = [4401.44, 11401.44, 9488.6].map((value, index) => ({
@@ -78,3 +79,47 @@ describe("HealthChart", () => {
     expect(screen.queryByRole("img")).toBeNull();
   });
 });
+it("shows a full rolling window from prior history in a one-month view", () => {
+  const history = Array.from({ length: 61 }, (_, i) => ({
+    date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+    value: 60 + i,
+    metric: "resting_hr",
+    unit: "bpm",
+  }));
+  const { container } = render(
+    <HealthChart
+      label="Resting HR"
+      unit="bpm"
+      data={history.slice(30)}
+      history={history}
+      through={history[60].date}
+    />,
+  );
+  expect(screen.getByText("30-day average")).toBeInTheDocument();
+  expect(screen.getByText(/vs prior 30 days/)).toBeInTheDocument();
+  expect(container.querySelectorAll(".recharts-line-curve")).toHaveLength(2);
+});
+it.each([1, -1])(
+  "uses neutral text and lines for resting heart rate changes (%i)",
+  (sign) => {
+    const data = Array.from({ length: 61 }, (_, i) => ({
+      date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+      value: 60 + (i >= 30 ? sign : 0),
+      metric: "resting_heart_rate",
+      unit: "count/min",
+    }));
+    const { container } = render(
+      <HealthChart
+        label="Resting Heart Rate"
+        unit="count/min"
+        data={data}
+        through={data[60].date}
+      />,
+    );
+    expect(
+      screen.getByText(sign > 0 ? "Up" : "Down").closest("strong"),
+    ).toHaveClass("text-slate-700");
+    for (const line of container.querySelectorAll(".recharts-line-curve"))
+      expect(line).toHaveAttribute("stroke", "#475569");
+  },
+);

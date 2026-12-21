@@ -1,0 +1,112 @@
+[
+  {
+    "id": "0b842a45-963d-47a0-842d-e31bab5535cc",
+    "name": "Copper",
+    "dose": "1 mg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T23:00:03.946Z",
+    "updatedAt": "2026-04-05T23:00:03.946Z"
+  },
+  {
+    "id": "12a5a508-0ffc-45fd-b2d2-33ce32fb47d6",
+    "name": "Magnesium Bisglycinate",
+    "dose": "200 mg (Elem)",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T22:57:59.976Z",
+    "updatedAt": "2026-04-05T22:57:59.976Z"
+  },
+  {
+    "id": "99684e76-2b91-466f-92ba-95a67b0ff191",
+    "name": "Magnesium Malate",
+    "dose": "175 mg (Elem)",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T22:58:19.750Z",
+    "updatedAt": "2026-04-05T22:58:19.750Z"
+  },
+  {
+    "id": "c0477be1-ca5b-4bb1-9b73-22b9c602cc71",
+    "name": "Omega 3 (EPA, DHA)",
+    "dose": "990 mg, 660 mg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T23:02:15.657Z",
+    "updatedAt": "2026-04-05T23:02:15.657Z"
+  },
+  {
+    "id": "a88179ae-0593-4c52-ba48-f012a8c59a00",
+    "name": "Organic Turmeric",
+    "dose": "420 mg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T23:00:38.301Z",
+    "updatedAt": "2026-04-05T23:00:38.301Z"
+  },
+  {
+    "id": "6db010bc-3d20-4986-a96a-ea3c7c2037aa",
+    "name": "Selenium",
+    "dose": "100 mcg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T23:00:24.867Z",
+    "updatedAt": "2026-04-05T23:00:24.867Z"
+  },
+  {
+    "id": "e027d73f-bec0-4f40-9b1e-7b00ad6e5489",
+    "name": "Vitamin C",
+    "dose": "1000 mg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T22:56:47.994Z",
+    "updatedAt": "2026-04-05T23:02:20.585Z"
+  },
+  {
+    "id": "e46f0831-465c-4ff3-ba84-a93abb9144b4",
+    "name": "Vitamin D3",
+    "dose": "5000 IU",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T22:58:45.630Z",
+    "updatedAt": "2026-04-05T22:58:45.630Z"
+  },
+  {
+    "id": "1acdb1c9-f7b4-4ce7-8603-71b2b108c1a0",
+    "name": "Vitamin E",
+    "dose": "6 mg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T23:01:13.321Z",
+    "updatedAt": "2026-04-05T23:01:13.321Z"
+  },
+  {
+    "id": "6764b931-7fad-464b-86d9-4cde6f0bfa37",
+    "name": "Vitamin K2 (MK-7)",
+    "dose": "200 mcg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T22:59:16.545Z",
+    "updatedAt": "2026-04-05T22:59:16.545Z"
+  },
+  {
+    "id": "434cbd75-3973-4983-af3d-2b0285ba50ae",
+    "name": "Zinc",
+    "dose": "15 mg",
+    "frequency": "daily",
+    "startedAt": "2026-03",
+    "stoppedAt": null,
+    "createdAt": "2026-04-05T22:59:48.217Z",
+    "updatedAt": "2026-04-05T22:59:48.217Z"
+  }
+]

@@ -59,3 +59,12 @@ next-env.d.ts
 
 # Local Alchemy state and bundles
 .alchemy/
+
+*.zip
+*.xml
+*.sql
+*.sqlite*
+*.db
+*.pdf
+health-data.json
+/private/

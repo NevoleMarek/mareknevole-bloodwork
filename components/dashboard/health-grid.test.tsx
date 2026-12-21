@@ -118,9 +118,7 @@ describe("HealthGrid", () => {
     enterViewport();
     expect(await screen.findByText("Weight")).toBeInTheDocument();
     expect(screen.getByText("Blood Pressure")).toBeInTheDocument();
-    expect(requestPath(fetch.mock.calls[0][0])).toBe(
-      "/api/dashboard/health?period=6M",
-    );
+    expect(requestPath(fetch.mock.calls[0][0])).toBe("/health.json");
   });
 
   it("derives one month from cached six-month data", async () => {
@@ -161,9 +159,7 @@ describe("HealthGrid", () => {
       "true",
     );
     expect(
-      fetch.mock.calls.some(
-        ([input]) => requestPath(input) === "/api/dashboard/health?period=1Y",
-      ),
+      fetch.mock.calls.some(([input]) => requestPath(input) === "/health.json"),
     ).toBe(true);
   });
 
@@ -179,38 +175,19 @@ describe("HealthGrid", () => {
     expect(fetch).not.toHaveBeenCalled();
 
     fireEvent.pointerDown(all, { pointerType: "mouse" });
-    expect(requestPath(fetch.mock.calls[0][0])).toBe(
-      "/api/dashboard/health?period=ALL",
-    );
+    expect(requestPath(fetch.mock.calls[0][0])).toBe("/health.json");
   });
 
-  it("announces a period reload through a status region that stays mounted", async () => {
-    let resolveYear: (response: Response) => void = () => {};
-    const fetch = vi
-      .fn()
-      .mockResolvedValueOnce(jsonResponse(health))
-      .mockReturnValueOnce(
-        new Promise<Response>((resolve) => {
-          resolveYear = resolve;
-        }),
-      );
+  it("reuses the full history across periods and keeps the status region mounted", async () => {
+    const fetch = vi.fn().mockResolvedValue(jsonResponse(health));
     vi.stubGlobal("fetch", fetch);
-    const user = userEvent.setup();
-
     render(<HealthGridContent requestedPeriod={null} />);
     const status = screen.getByRole("status");
-    expect(status).toHaveTextContent(
-      "Health trends load as you approach this section.",
-    );
     enterViewport();
     expect(await screen.findByText("Weight")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "1Y" }));
+    await userEvent.click(screen.getByRole("button", { name: "1Y" }));
     expect(screen.getByRole("status")).toBe(status);
-    expect(status).toHaveTextContent("Loading 1Y health trends…");
-
-    await act(async () => resolveYear(jsonResponse(health)));
-    expect(await screen.findByText("Weight")).toBeInTheDocument();
     expect(status).toBeEmptyDOMElement();
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });
