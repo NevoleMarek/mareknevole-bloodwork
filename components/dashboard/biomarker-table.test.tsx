@@ -38,7 +38,11 @@ describe("BiomarkerTable", () => {
     expect(screen.getByText("TSH")).toBeInTheDocument();
     expect(screen.getByText("Vitamin D")).toBeInTheDocument();
     expect(screen.getByText("2.1")).toBeInTheDocument();
-    expect(screen.getByText("0.4 – 4")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: "2.1, In range; reference range 0.4 to 4",
+      }),
+    ).toBeInTheDocument();
   });
 
   it("marks the selected biomarker's toggle as pressed", () => {
@@ -61,7 +65,7 @@ describe("BiomarkerTable", () => {
     );
   });
 
-  it("shows each status as visible text", () => {
+  it("keeps status accessible without visible status labels", () => {
     render(
       <BiomarkerTable
         metrics={metrics}
@@ -72,8 +76,10 @@ describe("BiomarkerTable", () => {
       />,
     );
     for (const status of ["In range", "Low"]) {
-      const text = screen.getByText(status);
-      expect(text.closest('[aria-hidden="true"], .sr-only')).toBeNull();
+      expect(screen.queryByText(status)).toBeNull();
+      expect(
+        screen.getByRole("img", { name: new RegExp(status) }),
+      ).toBeInTheDocument();
     }
   });
 });

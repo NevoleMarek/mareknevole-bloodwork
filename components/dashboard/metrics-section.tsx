@@ -6,8 +6,8 @@ import { BiomarkerTable } from "@/components/dashboard/biomarker-table";
 import { MetricCard } from "@/components/dashboard/metric-card";
 import type { TrendState } from "@/components/dashboard/trend-panel";
 import { TrendPanel } from "@/components/dashboard/trend-panel";
-import { runApi } from "@/lib/effect/client";
-import { makeBiomarkerKey } from "@/lib/effect/api";
+import { loadJson } from "@/lib/load-json";
+import type { BiomarkerTrendPoint } from "@/types/bloodwork";
 import type { VocabularyEntry } from "@/types/bloodwork";
 
 const MAX_SELECTED = 10;
@@ -32,11 +32,8 @@ export function MetricsSection({
       ...current,
       [key]: { kind: "loading" },
     }));
-    runApi((client) =>
-      client.dashboard.trend({
-        params: { key: makeBiomarkerKey(key) },
-        query: { period: "1Y" },
-      }),
+    loadJson<{ points: BiomarkerTrendPoint[] }>(
+      `/trends/${encodeURIComponent(key)}.json`,
     )
       .then((data) => {
         setTrends((current) => ({
@@ -69,6 +66,18 @@ export function MetricsSection({
     loadTrend(key);
   }
 
+  const allMetrics = [...featured, ...nonFeatured].sort((a, b) =>
+    a.label.localeCompare(b.label, "en"),
+  );
+  function toggleCard(key: string) {
+    if (!selected.includes(key) && selected.length < MAX_SELECTED) {
+      const button = document.getElementById("biomarker-" + key);
+      button?.focus({ preventScroll: true });
+      button?.scrollIntoView?.({ block: "center" });
+    }
+    toggle(key);
+  }
+
   const limitReached = selected.length >= MAX_SELECTED;
 
   return (
@@ -80,7 +89,7 @@ export function MetricsSection({
             onPointerDown={(event) =>
               preloadTrend(m.vocabularyKey, event.pointerType)
             }
-            onClick={() => toggle(m.vocabularyKey)}
+            onClick={() => toggleCard(m.vocabularyKey)}
             type="button"
             aria-pressed={selected.includes(m.vocabularyKey)}
             aria-disabled={
@@ -104,19 +113,7 @@ export function MetricsSection({
         ))}
       </div>
 
-      <div className="mt-5">
-        <TrendPanel
-          selectedKeys={selected}
-          trends={trends}
-          vocabulary={vocabulary}
-          onRetry={loadTrend}
-          onRemove={(key) =>
-            setSelected((prev) => prev.filter((k) => k !== key))
-          }
-        />
-      </div>
-
-      {nonFeatured.length > 0 && (
+      {allMetrics.length > 0 && (
         <div className="mt-8">
           <div className="mb-3 flex items-center justify-between gap-4">
             <h3 className="text-sm font-semibold tracking-[-0.01em] text-zinc-800">
@@ -129,7 +126,21 @@ export function MetricsSection({
             </p>
           </div>
           <BiomarkerTable
-            metrics={nonFeatured}
+            metrics={allMetrics}
+            renderTrend={(key) => (
+              <TrendPanel
+                selectedKeys={[key]}
+                trends={trends}
+                vocabulary={vocabulary}
+                onRetry={loadTrend}
+                onRemove={() => {
+                  toggle(key);
+                  document
+                    .getElementById("biomarker-" + key)
+                    ?.focus({ preventScroll: true });
+                }}
+              />
+            )}
             selected={selected}
             limitReached={limitReached}
             onToggle={toggle}

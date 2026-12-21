@@ -1,157 +1,351 @@
 [
   {
-    "date": "2025-06-15",
-    "source": "sample-2025-06.pdf",
+    "date": "2026-06-03",
     "measurements": [
       {
-        "vocabularyKey": "glucose",
-        "value": 92,
-        "unit": "mg/dL",
+        "vocabularyKey": "wbc",
+        "value": 6.8,
+        "unit": "10^9/l",
         "status": "normal"
       },
       {
         "vocabularyKey": "hemoglobin",
-        "value": 14.8,
-        "unit": "g/dL",
+        "value": 159,
+        "unit": "g/l",
         "status": "normal"
       },
       {
-        "vocabularyKey": "total_cholesterol",
-        "value": 188,
-        "unit": "mg/dL",
-        "status": "normal"
-      },
-      { "vocabularyKey": "hdl", "value": 38, "unit": "mg/dL", "status": "low" },
-      {
-        "vocabularyKey": "ldl",
-        "value": 118,
-        "unit": "mg/dL",
+        "vocabularyKey": "hematocrit",
+        "value": 0.477,
+        "unit": "l/l",
         "status": "normal"
       },
       {
-        "vocabularyKey": "wbc",
-        "value": 6.2,
-        "unit": "K/μL",
+        "vocabularyKey": "rbc",
+        "value": 5.37,
+        "unit": "10^12/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "mcv",
+        "value": 88.8,
+        "unit": "fl",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "mch",
+        "value": 30,
+        "unit": "pg",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "mchc",
+        "value": 333,
+        "unit": "g/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "rdw_cv",
+        "value": 12.6,
+        "unit": "%",
         "status": "normal"
       },
       {
         "vocabularyKey": "platelets",
-        "value": 210,
-        "unit": "K/μL",
+        "value": 309,
+        "unit": "10^9/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "potassium",
+        "value": 4.56,
+        "unit": "mmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "calcium",
+        "value": 2.35,
+        "unit": "mmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "magnesium",
+        "value": 0.85,
+        "unit": "mmol/l",
         "status": "normal"
       },
       {
         "vocabularyKey": "creatinine",
+        "value": 112,
+        "unit": "µmol/l",
+        "status": "high"
+      },
+      {
+        "vocabularyKey": "egfr_ckd_epi",
+        "value": 1.28,
+        "unit": "ml/s/1,73 m2",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "cystatin_c",
+        "value": 0.75,
+        "unit": "mg/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "gfr_cystatin_c",
+        "value": 2.05,
+        "unit": "ml/s/1.73 m2",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "cholesterol",
+        "value": 4.9,
+        "unit": "mmol/l",
+        "status": "normal"
+      }
+    ]
+  },
+  {
+    "date": "2025-05-22",
+    "measurements": [
+      {
+        "vocabularyKey": "rdw_cv",
+        "value": 12.7,
+        "unit": "%",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "egfr_lund_malmo",
+        "value": 1.06,
+        "unit": "ml/s/1,73 m2",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "magnesium",
+        "value": 0.86,
+        "unit": "mmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "cystatin_c",
         "value": 1.0,
-        "unit": "mg/dL",
+        "unit": "mg/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "rbc",
+        "value": 5.33,
+        "unit": "10^12/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "tsh",
+        "value": 1.66,
+        "unit": "mU/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "hemoglobin",
+        "value": 158.0,
+        "unit": "g/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "wbc",
+        "value": 8.0,
+        "unit": "10^9/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "free_t4",
+        "value": 12.67,
+        "unit": "pmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "platelets",
+        "value": 314.0,
+        "unit": "10^9/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "mchc",
+        "value": 335.0,
+        "unit": "g/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "gfr_cystatin_c",
+        "value": 1.48,
+        "unit": "ml/s/1.73 m2",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "creatinine",
+        "value": 117.0,
+        "unit": "µmol/l",
+        "status": "high"
+      },
+      {
+        "vocabularyKey": "hematocrit",
+        "value": 0.471,
+        "unit": "l/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "potassium",
+        "value": 4.16,
+        "unit": "mmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "mch",
+        "value": 30.0,
+        "unit": "pg",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "mcv",
+        "value": 88.4,
+        "unit": "fl",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "calcium",
+        "value": 2.47,
+        "unit": "mmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "egfr_ckd_epi",
+        "value": 1.22,
+        "unit": "ml/s/1,73 m2",
         "status": "normal"
       }
     ]
   },
   {
-    "date": "2025-09-20",
-    "source": "sample-2025-09.pdf",
+    "date": "2025-05-15",
     "measurements": [
       {
-        "vocabularyKey": "glucose",
-        "value": 98,
-        "unit": "mg/dL",
+        "vocabularyKey": "alt",
+        "value": 0.5,
+        "unit": "µkat/l",
         "status": "normal"
       },
       {
-        "vocabularyKey": "hemoglobin",
-        "value": 15.1,
-        "unit": "g/dL",
+        "vocabularyKey": "mchc",
+        "value": 336.0,
+        "unit": "g/l",
         "status": "normal"
       },
       {
-        "vocabularyKey": "total_cholesterol",
-        "value": 204,
-        "unit": "mg/dL",
-        "status": "borderline"
-      },
-      {
-        "vocabularyKey": "hdl",
-        "value": 41,
-        "unit": "mg/dL",
+        "vocabularyKey": "mch",
+        "value": 30.0,
+        "unit": "pg",
         "status": "normal"
       },
       {
-        "vocabularyKey": "ldl",
-        "value": 135,
-        "unit": "mg/dL",
-        "status": "high"
-      },
-      {
-        "vocabularyKey": "wbc",
-        "value": 7.8,
-        "unit": "K/μL",
-        "status": "normal"
-      },
-      {
-        "vocabularyKey": "platelets",
-        "value": 195,
-        "unit": "K/μL",
+        "vocabularyKey": "mcv",
+        "value": 88.4,
+        "unit": "fl",
         "status": "normal"
       },
       {
         "vocabularyKey": "creatinine",
-        "value": 1.1,
-        "unit": "mg/dL",
+        "value": 119.0,
+        "unit": "µmol/l",
+        "status": "high"
+      },
+      {
+        "vocabularyKey": "egfr_lund_malmo",
+        "value": 1.04,
+        "unit": "ml/s/1,73 m2",
         "status": "normal"
-      }
-    ]
-  },
-  {
-    "date": "2026-01-10",
-    "source": "sample-2026-01.pdf",
-    "measurements": [
+      },
       {
         "vocabularyKey": "glucose",
-        "value": 107,
-        "unit": "mg/dL",
-        "status": "borderline"
-      },
-      {
-        "vocabularyKey": "hemoglobin",
-        "value": 14.3,
-        "unit": "g/dL",
-        "status": "normal"
-      },
-      {
-        "vocabularyKey": "total_cholesterol",
-        "value": 215,
-        "unit": "mg/dL",
-        "status": "high"
-      },
-      {
-        "vocabularyKey": "hdl",
-        "value": 44,
-        "unit": "mg/dL",
-        "status": "normal"
-      },
-      {
-        "vocabularyKey": "ldl",
-        "value": 142,
-        "unit": "mg/dL",
-        "status": "high"
-      },
-      {
-        "vocabularyKey": "wbc",
-        "value": 5.5,
-        "unit": "K/μL",
+        "value": 4.86,
+        "unit": "mmol/l",
         "status": "normal"
       },
       {
         "vocabularyKey": "platelets",
-        "value": 230,
-        "unit": "K/μL",
+        "value": 303.0,
+        "unit": "10^9/l",
         "status": "normal"
       },
       {
-        "vocabularyKey": "creatinine",
-        "value": 0.9,
-        "unit": "mg/dL",
+        "vocabularyKey": "crp",
+        "value": 1.0,
+        "unit": "mg/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "ggt",
+        "value": 0.31,
+        "unit": "µkat/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "rdw_cv",
+        "value": 12.8,
+        "unit": "%",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "egfr_ckd_epi",
+        "value": 1.2,
+        "unit": "ml/s/1,73 m2",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "ast",
+        "value": 0.52,
+        "unit": "µkat/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "hematocrit",
+        "value": 0.473,
+        "unit": "l/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "rbc",
+        "value": 5.35,
+        "unit": "10^12/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "hemoglobin",
+        "value": 159.0,
+        "unit": "g/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "wbc",
+        "value": 7.3,
+        "unit": "10^9/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "triglycerides",
+        "value": 1.14,
+        "unit": "mmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "iron",
+        "value": 13.8,
+        "unit": "µmol/l",
+        "status": "normal"
+      },
+      {
+        "vocabularyKey": "cholesterol",
+        "value": 4.83,
+        "unit": "mmol/l",
         "status": "normal"
       }
     ]

@@ -1,52 +1,326 @@
-{
-  "entries": [
-    {
-      "key": "glucose",
-      "label": "Glucose",
-      "unit": "mg/dL",
-      "referenceRange": { "min": 70, "max": 100 }
-    },
-    {
-      "key": "hemoglobin",
-      "label": "Hemoglobin",
-      "unit": "g/dL",
-      "referenceRange": { "min": 12, "max": 17.5 }
-    },
-    {
-      "key": "total_cholesterol",
-      "label": "Total Cholesterol",
-      "unit": "mg/dL",
-      "referenceRange": { "min": 0, "max": 200 }
-    },
-    {
-      "key": "hdl",
-      "label": "HDL",
-      "unit": "mg/dL",
-      "referenceRange": { "min": 40, "max": 60 }
-    },
-    {
-      "key": "ldl",
-      "label": "LDL",
-      "unit": "mg/dL",
-      "referenceRange": { "min": 0, "max": 130 }
-    },
-    {
-      "key": "wbc",
-      "label": "WBC",
-      "unit": "K/μL",
-      "referenceRange": { "min": 4.5, "max": 11 }
-    },
-    {
-      "key": "platelets",
-      "label": "Platelets",
-      "unit": "K/μL",
-      "referenceRange": { "min": 150, "max": 400 }
-    },
-    {
-      "key": "creatinine",
-      "label": "Creatinine",
-      "unit": "mg/dL",
-      "referenceRange": { "min": 0.6, "max": 1.2 }
+[
+  {
+    "key": "alt",
+    "label": "ALT",
+    "unit": "µkat/l",
+    "description": "Measures an enzyme found primarily in the liver. High levels are a strong indicator of liver damage or inflammation.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.0,
+      "max": 0.75
     }
-  ]
-}
+  },
+  {
+    "key": "ast",
+    "label": "AST",
+    "unit": "µkat/l",
+    "description": "Measures an enzyme found in the liver, heart, and muscles. Elevated levels suggest liver disease, muscle injury, or heart damage.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.0,
+      "max": 0.75
+    }
+  },
+  {
+    "key": "crp",
+    "label": "CRP",
+    "unit": "mg/l",
+    "description": "Measures a protein produced by the liver in response to systemic inflammation. High levels indicate infection, tissue injury, or inflammatory diseases.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.0,
+      "max": 5.0
+    }
+  },
+  {
+    "key": "calcium",
+    "label": "Calcium",
+    "unit": "mmol/l",
+    "description": "Evaluates total calcium levels in the blood, which is vital for bone health, muscle contraction, and nerve signaling. Abnormal levels often point to parathyroid, kidney, or bone disorders.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 2.15,
+      "max": 2.55
+    }
+  },
+  {
+    "key": "cholesterol",
+    "label": "Cholesterol",
+    "unit": "mmol/l",
+    "description": "Measures the total amount of cholesterol in the blood. High levels increase the risk of cardiovascular disease and atherosclerosis.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 3.0,
+      "max": 5.2
+    }
+  },
+  {
+    "key": "creatinine",
+    "label": "Creatinine",
+    "unit": "µmol/l",
+    "description": "Measures a waste product from muscle breakdown that is filtered by the kidneys. Elevated levels indicate impaired kidney function.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 60.0,
+      "max": 110.0
+    }
+  },
+  {
+    "key": "cystatin_c",
+    "label": "Cystatin C",
+    "unit": "mg/l",
+    "description": "A protein produced by cells that is used as a highly sensitive marker for estimating kidney function. It is particularly useful because it is less affected by muscle mass and diet than creatinine.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.6,
+      "max": 1.0
+    }
+  },
+  {
+    "key": "free_t4",
+    "label": "Free T4",
+    "unit": "pmol/l",
+    "description": "Measures the unbound, active form of thyroxine in the blood to help diagnose thyroid disorders. It is usually evaluated alongside TSH to differentiate between primary and secondary thyroid conditions.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 10.0,
+      "max": 22.0
+    }
+  },
+  {
+    "key": "gfr_cystatin_c",
+    "label": "GFR (Cystatin C)",
+    "unit": "ml/s/1.73 m2",
+    "description": "Estimates the glomerular filtration rate based on cystatin C levels to evaluate how well the kidneys are filtering waste. A decreased value indicates reduced kidney function or chronic kidney disease.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 1.0,
+      "max": 2.5
+    }
+  },
+  {
+    "key": "ggt",
+    "label": "GGT",
+    "unit": "µkat/l",
+    "description": "Measures an enzyme primarily found in the liver and bile ducts. High levels indicate bile duct issues or liver disease, often related to alcohol use.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  {
+    "key": "glucose",
+    "label": "Glucose",
+    "unit": "mmol/l",
+    "description": "Measures circulating blood sugar levels to evaluate metabolic health. Elevated values may indicate diabetes or insulin resistance.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 4.0,
+      "max": 6.0
+    }
+  },
+  {
+    "key": "hematocrit",
+    "label": "Hematocrit",
+    "unit": "l/l",
+    "description": "Measures the proportion of blood volume made up of red blood cells. Abnormalities indicate dehydration, anemia, or polycythemia.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.4,
+      "max": 0.5
+    }
+  },
+  {
+    "key": "hemoglobin",
+    "label": "Hemoglobin",
+    "unit": "g/l",
+    "description": "Measures the amount of the oxygen-carrying protein in red blood cells. Low levels indicate anemia, while high levels suggest polycythemia or dehydration.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 130.0,
+      "max": 170.0
+    }
+  },
+  {
+    "key": "iron",
+    "label": "Iron",
+    "unit": "µmol/l",
+    "description": "Measures the amount of circulating iron in the blood. Low levels cause anemia, while high levels can indicate hemochromatosis or iron toxicity.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 10.0,
+      "max": 30.0
+    }
+  },
+  {
+    "key": "mch",
+    "label": "MCH",
+    "unit": "pg",
+    "description": "Measures the average amount of hemoglobin per red blood cell. Low values suggest microcytic anemia, often due to iron deficiency.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 27.0,
+      "max": 33.0
+    }
+  },
+  {
+    "key": "mchc",
+    "label": "MCHC",
+    "unit": "g/l",
+    "description": "Measures the concentration of hemoglobin in a given volume of red blood cells. Useful in evaluating the type and cause of anemia.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 320.0,
+      "max": 360.0
+    }
+  },
+  {
+    "key": "mcv",
+    "label": "MCV",
+    "unit": "fl",
+    "description": "Measures the average size of red blood cells. Helps categorize anemias as microcytic, normocytic, or macrocytic.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 80.0,
+      "max": 100.0
+    }
+  },
+  {
+    "key": "magnesium",
+    "label": "Magnesium",
+    "unit": "mmol/l",
+    "description": "Measures blood magnesium levels, crucial for energy production, muscle function, and nerve conduction. Low levels are common in malnutrition or gastrointestinal losses, potentially causing spasms or arrhythmias.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.7,
+      "max": 1.05
+    }
+  },
+  {
+    "key": "platelets",
+    "label": "Platelets",
+    "unit": "10^9/l",
+    "description": "Measures cell fragments essential for blood clotting. Abnormal levels can lead to bleeding risks or inappropriate clotting.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 150.0,
+      "max": 450.0
+    }
+  },
+  {
+    "key": "potassium",
+    "label": "Potassium",
+    "unit": "mmol/l",
+    "description": "Measures the amount of potassium in the blood, an essential electrolyte for nerve and muscle function. Abnormal levels can indicate kidney issues or lead to dangerous cardiac arrhythmias.",
+    "featured": true,
+    "visible": true,
+    "referenceRange": {
+      "min": 3.5,
+      "max": 5.1
+    }
+  },
+  {
+    "key": "rbc",
+    "label": "RBC",
+    "unit": "10^12/l",
+    "description": "Measures the total number of red blood cells carrying oxygen. Used to diagnose anemia and other blood-related disorders.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 4.5,
+      "max": 5.9
+    }
+  },
+  {
+    "key": "rdw_cv",
+    "label": "RDW-CV",
+    "unit": "%",
+    "description": "Measures the variation in red blood cell size. High values often indicate nutritional deficiencies like iron, B12, or folate.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 11.5,
+      "max": 14.5
+    }
+  },
+  {
+    "key": "tsh",
+    "label": "TSH",
+    "unit": "mU/l",
+    "description": "Measures thyroid-stimulating hormone to evaluate overall thyroid gland function. High levels typically indicate an underactive thyroid (hypothyroidism), while low levels suggest an overactive thyroid (hyperthyroidism).",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.4,
+      "max": 4.0
+    }
+  },
+  {
+    "key": "triglycerides",
+    "label": "Triglycerides",
+    "unit": "mmol/l",
+    "description": "Measures the most common type of fat in the body. Elevated levels are a risk factor for heart disease and metabolic syndrome.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 0.5,
+      "max": 1.7
+    }
+  },
+  {
+    "key": "wbc",
+    "label": "WBC",
+    "unit": "10^9/l",
+    "description": "Measures the total number of white blood cells in the blood. Abnormal levels can indicate infection, inflammation, or immune system disorders.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 4.0,
+      "max": 11.0
+    }
+  },
+  {
+    "key": "egfr_ckd_epi",
+    "label": "eGFR (CKD-EPI)",
+    "unit": "ml/s/1,73 m2",
+    "description": "Estimates the kidney's filtration rate based on creatinine levels, age, and sex. A low eGFR indicates chronic kidney disease or acute renal failure.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 1.0,
+      "max": 2.5
+    }
+  },
+  {
+    "key": "egfr_lund_malmo",
+    "label": "eGFR (Lund-Malmo)",
+    "unit": "ml/s/1,73 m2",
+    "description": "An alternative calculation estimating glomerular filtration rate to assess kidney function. Decreased values signify impaired renal filtration.",
+    "featured": false,
+    "visible": true,
+    "referenceRange": {
+      "min": 1.0,
+      "max": 2.5
+    }
+  }
+]

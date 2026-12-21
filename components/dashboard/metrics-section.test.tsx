@@ -54,16 +54,24 @@ describe("MetricsSection", () => {
     );
     expect(fetch).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole("button", { name: /^Glucose/ }));
+    await user.click(screen.getByRole("button", { name: /^Glucose In range/ }));
     expect(await screen.findByText("Latest")).toBeInTheDocument();
-    expect(requestPath(fetch.mock.calls[0][0])).toBe(
-      "/api/biomarkers/glucose/trend?period=1Y",
+    const trigger = screen.getByRole("button", { name: /^Glucose:/ });
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(trigger.closest("tr")?.nextElementSibling).toContainElement(
+      screen.getByText("Latest"),
     );
+    expect(requestPath(fetch.mock.calls[0][0])).toBe("/trends/glucose.json");
 
     await user.click(
       screen.getByRole("button", { name: "Remove Glucose trend" }),
     );
-    await user.click(screen.getByRole("button", { name: /^Glucose/ }));
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
+    await user.click(trigger);
+    expect(screen.getByText("Latest").closest("table")).toBe(
+      trigger.closest("table"),
+    );
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
@@ -83,7 +91,9 @@ describe("MetricsSection", () => {
         vocabulary={vocabulary}
       />,
     );
-    const buttons = screen.getAllByRole("button", { name: /^Marker/ });
+    const buttons = screen.getAllByRole("button", {
+      name: /^Marker \d+ In range/,
+    });
 
     fireEvent.pointerDown(buttons[0], { pointerType: "touch" });
     expect(fetch).not.toHaveBeenCalled();
@@ -129,7 +139,9 @@ describe("MetricsSection", () => {
         vocabulary={vocabulary}
       />,
     );
-    const cards = screen.getAllByRole("button", { name: /^Marker/ });
+    const cards = screen.getAllByRole("button", {
+      name: /^Marker \d+ In range/,
+    });
     const ferritin = screen.getByRole("button", { name: /^Ferritin/ });
     const iron = screen.getByRole("button", { name: /^Iron/ });
     for (const card of cards.slice(0, 9)) fireEvent.click(card);
@@ -166,18 +178,16 @@ describe("MetricsSection", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: /^Glucose/ }));
+    await user.click(screen.getByRole("button", { name: /^Glucose In range/ }));
     expect(
-      await screen.findByText("No Glucose results in the last 12 months."),
+      await screen.findByText("No Glucose results available."),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
 
     await user.click(
       screen.getByRole("button", { name: "Remove Glucose trend" }),
     );
-    expect(
-      screen.queryByText("No Glucose results in the last 12 months."),
-    ).toBeNull();
+    expect(screen.queryByText("No Glucose results available.")).toBeNull();
   });
 
   it("recovers a failed trend through Retry and offers removal", async () => {
@@ -197,7 +207,7 @@ describe("MetricsSection", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: /^Glucose/ }));
+    await user.click(screen.getByRole("button", { name: /^Glucose In range/ }));
     expect(
       await screen.findByText("Could not load Glucose."),
     ).toBeInTheDocument();

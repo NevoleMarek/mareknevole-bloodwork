@@ -20,12 +20,21 @@ function computePositions(value: number, min: number, max: number) {
   return { zoneLeft, zoneWidth, valuePos };
 }
 
+const statusText = {
+  normal: "text-emerald-800",
+  borderline: "text-amber-800",
+  high: "text-rose-700",
+  low: "text-sky-700",
+} satisfies Record<Status, string>;
+
 export function RangeBar({
+  readingLabel,
   value,
   min,
   max,
   status,
 }: {
+  readingLabel?: string;
   value: number;
   min: number;
   max: number;
@@ -34,7 +43,20 @@ export function RangeBar({
   const { zoneLeft, zoneWidth, valuePos } = computePositions(value, min, max);
 
   return (
-    <div role="img" aria-label={`${value}; reference range ${min} to ${max}`}>
+    <div
+      role="img"
+      aria-label={`${value}${readingLabel ? ", " + readingLabel : ""}; reference range ${min} to ${max}`}
+    >
+      {readingLabel && (
+        <div className="relative mb-1.5 h-5">
+          <div
+            className={`absolute -translate-x-1/2 whitespace-nowrap ${statusText[status]}`}
+            style={{ left: `clamp(1.25rem, ${valuePos}%, 100% - 1.25rem)` }}
+          >
+            <strong className="data-value text-sm">{value}</strong>
+          </div>
+        </div>
+      )}
       <div className="relative h-1.5 overflow-visible rounded-full bg-zinc-100">
         <div
           data-testid="range-zone"
@@ -46,9 +68,19 @@ export function RangeBar({
           style={{ left: `${valuePos}%` }}
         />
       </div>
-      <div className="data-value text-muted mt-1.5 flex justify-between text-xs">
-        <span>{min}</span>
-        <span>{max}</span>
+      <div className="data-value text-muted relative mt-1.5 h-4 text-xs">
+        <span
+          className="absolute -translate-x-1/2"
+          style={{ left: zoneLeft + "%" }}
+        >
+          {min}
+        </span>
+        <span
+          className="absolute -translate-x-1/2"
+          style={{ left: zoneLeft + zoneWidth + "%" }}
+        >
+          {max}
+        </span>
       </div>
     </div>
   );

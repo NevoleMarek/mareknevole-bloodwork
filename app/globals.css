@@ -227,226 +227,6 @@ table {
   box-shadow: 0 0 0 3px rgba(20, 119, 95, 0.12);
 }
 
-.admin-shell {
-  width: min(100%, 76rem);
-  margin-inline: auto;
-  padding: 1rem 1rem 4rem;
-  contain: inline-size;
-}
-
-.admin-chrome {
-  position: sticky;
-  z-index: 40;
-  top: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 1.25rem;
-  background: var(--glass);
-  padding: 0.55rem 0.65rem 0.55rem 1rem;
-  box-shadow: 0 10px 30px rgba(23, 35, 31, 0.08);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-}
-
-.admin-shell :where(input:not([type="checkbox"]), select, textarea) {
-  border-color: var(--line-strong);
-  border-radius: 0.7rem;
-  background: var(--surface);
-  outline: none;
-}
-
-.admin-shell :where(input:not([type="checkbox"]), select, textarea):focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(20, 119, 95, 0.1);
-}
-
-.admin-shell :where(input[type="checkbox"]) {
-  width: 1.05rem;
-  height: 1.05rem;
-  accent-color: var(--accent);
-}
-
-.admin-shell :where(table) {
-  min-width: 42rem;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.admin-table-scroll {
-  max-width: 100%;
-  contain: paint;
-}
-
-.admin-shell :where(tbody tr) {
-  border-color: var(--line);
-}
-
-.admin-panel {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  background: rgba(255, 255, 255, 0.88);
-  padding: clamp(1rem, 3vw, 1.5rem);
-  box-shadow: var(--shadow-sm);
-}
-
-.admin-page-title {
-  margin-bottom: 1.5rem;
-}
-
-.admin-page-title h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 650;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-
-.admin-page-title p {
-  margin-top: 0.45rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.admin-state-shell,
-.admin-state-panel,
-.admin-pdf-preview {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transform-origin: top center;
-  transition:
-    opacity var(--duration-state) var(--ease-out-strong),
-    transform var(--duration-state) var(--ease-out-strong);
-}
-
-.admin-state-panel {
-  transition-duration: var(--duration-control);
-}
-
-.admin-pdf-preview {
-  transform: translateX(0);
-}
-
-.extraction-variable-cell {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.extraction-variable-row[data-new="true"] .extraction-variable-cell {
-  animation: extraction-variable-cell-enter var(--duration-control)
-    var(--ease-out-strong) both;
-}
-
-@keyframes extraction-variable-cell-enter {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes extraction-variable-cell-fade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@starting-style {
-  .admin-state-shell {
-    opacity: 0;
-    transform: translateY(4px) scale(0.99);
-  }
-
-  .admin-state-panel {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.99);
-  }
-
-  .admin-pdf-preview {
-    opacity: 0;
-    transform: translateX(4px);
-  }
-
-  .health-import-state {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-.file-drop-glyph {
-  opacity: 0.72;
-  transition: opacity var(--duration-feedback) var(--ease-out-strong);
-}
-
-.file-drop-shell[data-drag-active="true"] .file-drop-glyph {
-  opacity: 1;
-}
-
-.health-import-state-region {
-  display: grid;
-  height: 10rem;
-}
-
-.health-import-state {
-  grid-area: 1 / 1;
-  min-width: 0;
-  opacity: 1;
-  transform: scale(1);
-  transform-origin: center;
-  transition:
-    opacity var(--duration-state) var(--ease-out-strong),
-    transform var(--duration-state) var(--ease-out-strong);
-}
-
-.health-import-state[data-phase="leaving"] {
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0.97);
-  transition-duration: var(--duration-control);
-}
-
-.copy-label-stack {
-  display: grid;
-}
-
-.copy-label {
-  grid-area: 1 / 1;
-  transition:
-    opacity var(--duration-control) var(--ease-out-strong),
-    transform var(--duration-control) var(--ease-out-strong);
-}
-
-.copy-label-default {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.copy-label-confirmed {
-  opacity: 0;
-  transform: translateY(3px);
-}
-
-.copy-markdown-button[data-copied="true"] .copy-label-default {
-  opacity: 0;
-  transform: translateY(-3px);
-}
-
-.copy-markdown-button[data-copied="true"] .copy-label-confirmed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @layer components {
   .biomarker-table tbody tr {
     transition:
@@ -507,73 +287,6 @@ table {
       gap: 0.35rem;
     }
 
-    .biomarker-table,
-    .biomarker-table tbody {
-      display: block;
-    }
-
-    .biomarker-table thead {
-      display: none;
-    }
-
-    .biomarker-table tbody {
-      display: grid;
-      gap: 0.625rem;
-    }
-
-    .biomarker-table tbody tr {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 0.3rem 0.65rem;
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      background: var(--surface);
-      padding: 0.85rem 0.95rem;
-    }
-
-    .biomarker-table tbody td {
-      padding: 0;
-    }
-
-    .biomarker-table tbody td:nth-child(1) {
-      grid-column: 3;
-      grid-row: 1;
-      justify-self: end;
-      margin-right: -0.5rem;
-    }
-
-    .biomarker-table tbody td:nth-child(2) {
-      grid-column: 1 / 3;
-      grid-row: 1;
-      overflow: hidden;
-      font-weight: 650;
-      text-overflow: ellipsis;
-    }
-
-    .biomarker-table tbody td:nth-child(3) {
-      grid-column: 1;
-      grid-row: 2;
-      font-size: 1rem;
-      font-weight: 650;
-    }
-
-    .biomarker-table tbody td:nth-child(4) {
-      grid-column: 3;
-      grid-row: 2;
-      text-align: right;
-    }
-
-    .biomarker-table tbody td:nth-child(4)::before {
-      content: "Reference ";
-      color: var(--muted);
-    }
-
-    .biomarker-table tbody td:nth-child(5) {
-      grid-column: 2;
-      grid-row: 2;
-    }
-
     .supplement-table,
     .supplement-table tbody {
       display: block;
@@ -621,32 +334,13 @@ table {
   }
 }
 
-@media (max-width: 639px) {
-  .admin-shell {
-    padding-inline: 0.75rem;
-  }
-
-  .admin-chrome {
-    align-items: stretch;
-    flex-direction: column;
-    padding: 0.75rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   button,
   nav a,
   a:is(.button-primary, .button-secondary, .button-quiet),
   label[class*="cursor-pointer"],
   .interactive-card,
-  .biomarker-table tbody tr,
-  .admin-state-shell,
-  .admin-state-panel,
-  .admin-pdf-preview,
-  .health-import-state,
-  .file-drop-shell,
-  .file-drop-glyph,
-  .copy-label {
+  .biomarker-table tbody tr {
     transition-property:
       color, background-color, border-color, box-shadow, opacity !important;
     transition-duration: var(--duration-feedback) !important;
@@ -656,50 +350,19 @@ table {
   nav a:active,
   a:is(.button-primary, .button-secondary, .button-quiet):active,
   label[class*="cursor-pointer"]:active,
-  .interactive-card:hover,
-  .admin-state-shell,
-  .admin-state-panel,
-  .admin-pdf-preview,
-  .health-import-state,
-  .file-drop-shell,
-  .file-drop-shell[data-drag-active="true"],
-  .file-drop-glyph,
-  .file-drop-shell[data-drag-active="true"] .file-drop-glyph,
-  .copy-label,
-  .extraction-variable-row[data-new="true"] .extraction-variable-cell {
+  .interactive-card:hover {
     transform: none !important;
   }
-
-  .extraction-variable-row[data-new="true"] .extraction-variable-cell {
-    animation-duration: var(--duration-feedback);
-    animation-name: extraction-variable-cell-fade;
-  }
-
   button:active:not(:disabled),
   nav a:active,
   a:is(.button-primary, .button-secondary, .button-quiet):active,
   label[class*="cursor-pointer"]:active {
     opacity: 0.82;
   }
-
-  @starting-style {
-    .admin-state-shell,
-    .admin-state-panel,
-    .admin-pdf-preview {
-      opacity: 0;
-      transform: none;
-    }
-
-    .health-import-state {
-      opacity: 0;
-      transform: none !important;
-    }
-  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .surface-elevated,
-  .admin-chrome {
+  .surface-elevated {
     border-color: var(--line-strong);
     background: var(--surface);
     -webkit-backdrop-filter: none;
@@ -714,8 +377,7 @@ table {
     --line-strong: rgba(23, 35, 31, 0.55);
   }
 
-  .surface-elevated,
-  .admin-chrome {
+  .surface-elevated {
     border-color: var(--line-strong);
     background: var(--surface);
   }

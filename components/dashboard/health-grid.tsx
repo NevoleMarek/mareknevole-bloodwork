@@ -1,19 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { BloodPressureChart } from "@/components/dashboard/blood-pressure-chart";
 import { HealthChart } from "@/components/dashboard/health-chart";
-import { runApi } from "@/lib/effect/client";
+import { loadJson } from "@/lib/load-json";
 import { getCutoffDate, isPeriod } from "@/lib/period";
 import type { Period } from "@/lib/period";
 import { PERIODS } from "@/lib/period";
 import type { HealthData, HealthMetric } from "@/types/health";
 
+const Activity = dynamic(() => import("./activity"), {
+  loading: () => (
+    <div className="surface min-h-96 p-5">Loading workouts and sleep…</div>
+  ),
+});
 type HealthState =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "ready"; data: HealthData }
+  | { kind: "ready"; data: HealthData; history: HealthMetric[] }
   | { kind: "error" };
 
 export function HealthGrid() {
@@ -32,52 +38,32 @@ export function HealthGridContent({
   const section = useRef<HTMLDivElement>(null);
   const currentPeriod = useRef<Period>(initialPeriod);
   const isNearViewport = useRef(false);
-  const data = useRef(new Map<Period, HealthData>());
-  const requests = useRef(new Map<Period, Promise<HealthData>>());
-
+  const request = useRef<Promise<HealthData> | null>(null);
   const loadPeriod = useCallback((requested: Period) => {
-    const cached = data.current.get(requested);
-    if (cached) {
-      if (currentPeriod.current === requested) {
-        setState({ kind: "ready", data: cached });
-      }
-      return;
-    }
-
-    const sixMonths = data.current.get("6M");
-    if (requested === "1M" && sixMonths) {
-      const cutoff = getCutoffDate("1M");
-      const oneMonth = {
-        configs: sixMonths.configs,
-        metrics: sixMonths.metrics.filter((metric) => metric.date >= cutoff),
-      };
-      data.current.set(requested, oneMonth);
-      if (currentPeriod.current === requested) {
-        setState({ kind: "ready", data: oneMonth });
-      }
-      return;
-    }
-
     if (currentPeriod.current === requested) setState({ kind: "loading" });
-    const pending =
-      requests.current.get(requested) ??
-      runApi((client) =>
-        client.dashboard.health({ query: { period: requested } }),
-      );
-    requests.current.set(requested, pending);
-    pending
-      .then((result) => {
-        data.current.set(requested, result);
-        if (currentPeriod.current === requested) {
-          setState({ kind: "ready", data: result });
-        }
+    request.current ??= loadJson<HealthData>("/health.json");
+    request.current
+      .then((history) => {
+        if (currentPeriod.current !== requested) return;
+        const last = history.metrics.at(-1);
+        const cutoff = getCutoffDate(
+          requested,
+          last ? new Date(last.date) : undefined,
+        );
+        const metrics = cutoff
+          ? history.metrics.filter((row) => row.date >= cutoff)
+          : history.metrics;
+        setState({
+          kind: "ready",
+          history: history.metrics,
+          data: { configs: history.configs, metrics },
+        });
       })
       .catch(() => {
-        requests.current.delete(requested);
+        request.current = null;
         if (currentPeriod.current === requested) setState({ kind: "error" });
       });
   }, []);
-
   useEffect(() => {
     const target = section.current;
     if (!target) return;
@@ -152,7 +138,15 @@ export function HealthGridContent({
         </div>
       </div>
       {state.kind === "ready" ? (
-        <HealthCharts data={state.data} />
+        <>
+          <Activity period={period} />
+          <HealthCharts
+            data={state.data}
+            history={state.history}
+            days={period === "ALL" ? 60 : 30}
+            showYear={period === "ALL" || period === "1Y"}
+          />
+        </>
       ) : state.kind === "error" ? (
         <div className="surface flex min-h-72 flex-col items-center justify-center gap-4 p-6 text-sm text-zinc-600">
           <p>Could not load health trends.</p>
@@ -183,7 +177,17 @@ export function HealthGridContent({
   );
 }
 
-function HealthCharts({ data }: { data: HealthData }) {
+function HealthCharts({
+  data,
+  history,
+  days,
+  showYear,
+}: {
+  data: HealthData;
+  history: HealthMetric[];
+  days: 30 | 60;
+  showYear: boolean;
+}) {
   const byMetric = useMemo(() => {
     const map = new Map<string, HealthMetric[]>();
     for (const metric of data.metrics) {
@@ -194,6 +198,16 @@ function HealthCharts({ data }: { data: HealthData }) {
     return map;
   }, [data.metrics]);
 
+  const through = history.at(-1)?.date;
+  const full = useMemo(() => {
+    const all = new Map<string, HealthMetric[]>();
+    for (const m of history) {
+      const rows = all.get(m.metric) ?? [];
+      rows.push(m);
+      all.set(m.metric, rows);
+    }
+    return all;
+  }, [history]);
   const hasBloodPressure =
     data.configs.some(
       (config) => config.metric === "blood_pressure_systolic",
@@ -209,13 +223,23 @@ function HealthCharts({ data }: { data: HealthData }) {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       {hasBloodPressure && (
         <BloodPressureChart
+          days={days}
+          through={through}
+          sysHistory={full.get("blood_pressure_systolic")}
+          diaHistory={full.get("blood_pressure_diastolic")}
+          showYear={showYear}
           systolic={byMetric.get("blood_pressure_systolic") ?? []}
           diastolic={byMetric.get("blood_pressure_diastolic") ?? []}
         />
       )}
       {singleConfigs.map((config) => (
         <HealthChart
+          days={days}
+          through={through}
+          history={full.get(config.metric)}
+          showYear={showYear}
           key={config.metric}
+          sleep={config.metric === "sleep_analysis"}
           label={config.label}
           unit={config.unit}
           data={byMetric.get(config.metric) ?? []}

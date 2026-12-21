@@ -9,13 +9,6 @@ export const statusLabel = {
   low: "Low",
 } satisfies Record<Status, string>;
 
-export const statusStyle = {
-  normal: "bg-emerald-50 text-emerald-800",
-  borderline: "bg-amber-50 text-amber-800",
-  high: "bg-rose-50 text-rose-800",
-  low: "bg-sky-50 text-sky-800",
-} satisfies Record<Status, string>;
-
 export function MetricCard({
   label,
   value,
@@ -37,11 +30,7 @@ export function MetricCard({
         <div className="text-xs leading-4 font-semibold tracking-[0.04em] text-zinc-600 uppercase">
           {label}
         </div>
-        <span
-          className={`rounded-full px-2 py-1 text-xs leading-none font-semibold whitespace-nowrap ${statusStyle[status]}`}
-        >
-          {statusLabel[status]}
-        </span>
+        <span className="sr-only">{statusLabel[status]}</span>
       </div>
       <div className="mt-4 flex items-baseline gap-1.5">
         <span className="data-value text-[2rem] leading-none font-semibold tracking-[-0.045em] text-zinc-950">

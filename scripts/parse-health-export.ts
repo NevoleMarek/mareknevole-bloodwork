@@ -1,7 +1,8 @@
-import { createReadStream, writeFileSync } from "node:fs";
+import type { Readable } from "node:stream";
 import { createInterface } from "node:readline";
 
-import type { HealthImportConfig } from "@/lib/schemas/wire";
+import type { HealthMetricConfig } from "@/types/health";
+type HealthImportConfig = Omit<HealthMetricConfig, "visible">;
 import type { HealthMetric } from "@/lib/schemas/domain";
 
 // -- Types --
@@ -286,48 +287,28 @@ function parseRecordLine(line: string): RawRecord | null {
   return { type, sourceName, startDate, endDate, value, unit };
 }
 
-// -- CLI --
-
-async function main() {
-  const inputPath = process.argv[2];
-  const outputFlag = process.argv.indexOf("-o");
-  const outputPath =
-    outputFlag !== -1 ? process.argv[outputFlag + 1] : "health-data.json";
-
-  if (!inputPath) {
-    console.error(
-      "Usage: bun run scripts/parse-health-export.ts <export.xml> [-o output.json]",
-    );
-    process.exit(1);
-  }
-
-  console.error(`Parsing ${inputPath}...`);
-
+export async function parseHealth(
+  input: Readable,
+  allowed: ReadonlyMap<string, string>,
+) {
   const state = createAccState();
-  let recordCount = 0;
-
-  const rl = createInterface({ input: createReadStream(inputPath) });
-  for await (const line of rl) {
-    const r = parseRecordLine(line);
-    if (!r) continue;
-    recordCount++;
-    accumulateRecord(r, state);
+  let complete = false;
+  for await (const line of createInterface({ input })) {
+    if (line.includes("</HealthData>")) complete = true;
+    const record = parseRecordLine(line);
+    if (!record) continue;
+    const key = deriveMetricKey(record.type);
+    const unit = allowed.get(key);
+    if (unit === undefined) continue;
+    if (record.type !== SLEEP_TYPE && record.unit !== unit)
+      throw new Error("Unexpected unit for " + key);
+    if (
+      !Number.isFinite(Date.parse(record.startDate)) ||
+      !Number.isFinite(Date.parse(record.endDate))
+    )
+      throw new Error("Invalid Health date");
+    accumulateRecord(record, state);
   }
-
-  console.error(`Found ${recordCount} records`);
-
-  const result = finalizeState(state);
-
-  console.error(
-    `Output: ${result.metrics.length} daily values, ${result.configs.length} metric types`,
-  );
-
-  writeFileSync(outputPath, JSON.stringify(result, null, 2));
-  console.error(`Written to ${outputPath}`);
-}
-
-// Run when executed directly via bun/node
-const scriptPath = new URL(import.meta.url).pathname;
-if (process.argv[1] === scriptPath) {
-  main();
+  if (!complete) throw new Error("Incomplete Apple Health export");
+  return finalizeState(state);
 }

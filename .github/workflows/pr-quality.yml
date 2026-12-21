@@ -31,7 +31,5 @@ jobs:
         run: bun run typecheck
       - name: Test
         run: bun run test
-      - name: Build OpenNext worker
-        run: bun run build:worker
-      - name: Verify deployment contract
-        run: bun run verify:deployment
+      - name: Verify static export
+        run: bun run verify:static

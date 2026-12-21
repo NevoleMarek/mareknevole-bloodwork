@@ -1,4 +1,6 @@
-import { statusLabel, statusStyle } from "@/components/dashboard/metric-card";
+import { Fragment, type ReactNode } from "react";
+import { RangeBar } from "./range-bar";
+import { statusLabel } from "@/components/dashboard/metric-card";
 import type { Status } from "@/types/bloodwork";
 
 export type BiomarkerMetric = {
@@ -17,8 +19,10 @@ export function BiomarkerTable({
   limitReached,
   onToggle,
   onIntent,
+  renderTrend,
 }: {
   metrics: BiomarkerMetric[];
+  renderTrend?: (key: string) => ReactNode;
   selected: string[];
   limitReached: boolean;
   onToggle: (key: string) => void;
@@ -26,67 +30,87 @@ export function BiomarkerTable({
 }) {
   return (
     <div>
-      <table className="biomarker-table w-full border-separate border-spacing-0 sm:overflow-hidden sm:rounded-2xl sm:border sm:border-zinc-900/10 sm:bg-white">
+      <table className="biomarker-table w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-2xl border border-zinc-900/10 bg-white">
         <caption className="sr-only">
           Latest biomarker values and reference ranges. Select a row to add its
           trend.
         </caption>
         <thead>
           <tr className="text-muted text-xs font-semibold tracking-[0.07em] uppercase">
-            <th className="w-px px-4 py-3 text-left font-semibold whitespace-nowrap">
-              Status
+            <th
+              scope="col"
+              className="w-[36%] py-3 pl-3 text-left font-semibold sm:pl-5"
+            >
+              Biomarker
             </th>
-            <th className="py-3 text-left font-semibold">Biomarker</th>
-            <th className="py-3 text-left font-semibold">Value</th>
-            <th className="py-3 text-left font-semibold">Reference</th>
-            <th className="py-3 pr-4 text-left font-semibold">Unit</th>
+            <th scope="col" className="px-3 py-3 text-center font-semibold">
+              Result &amp; reference range
+            </th>
           </tr>
         </thead>
         <tbody>
           {metrics.map((m) => (
-            <tr
-              key={m.vocabularyKey}
-              onPointerDown={(event) =>
-                onIntent(m.vocabularyKey, event.pointerType)
-              }
-              onClick={() => onToggle(m.vocabularyKey)}
-              className={`cursor-pointer ${
-                selected.includes(m.vocabularyKey)
-                  ? "bg-zinc-50 shadow-[inset_3px_0_0_var(--accent)]"
-                  : "bg-white"
-              }`}
-            >
-              <td className="sm:py-1 sm:pl-2">
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onToggle(m.vocabularyKey);
-                  }}
-                  aria-pressed={selected.includes(m.vocabularyKey)}
-                  aria-disabled={
-                    (limitReached && !selected.includes(m.vocabularyKey)) ||
-                    undefined
-                  }
-                  aria-label={`${m.label}: ${m.value} ${m.unit}, ${statusLabel[m.status]}. ${selected.includes(m.vocabularyKey) ? "Remove from trends" : "Add to trends"}`}
-                  className="flex min-h-10 items-center rounded-full px-2"
-                >
-                  <span
-                    className={`rounded-full px-2 py-1 text-xs leading-none font-semibold whitespace-nowrap ${statusStyle[m.status]}`}
+            <Fragment key={m.vocabularyKey}>
+              <tr
+                onPointerDown={(event) =>
+                  onIntent(m.vocabularyKey, event.pointerType)
+                }
+                onClick={() => onToggle(m.vocabularyKey)}
+                className={`cursor-pointer ${
+                  selected.includes(m.vocabularyKey)
+                    ? "bg-zinc-50 shadow-[inset_3px_0_0_var(--accent)]"
+                    : "bg-white"
+                }`}
+              >
+                <td className="border-t border-zinc-900/5 pl-3 sm:pl-5">
+                  <button
+                    type="button"
+                    id={"biomarker-" + m.vocabularyKey}
+                    aria-expanded={selected.includes(m.vocabularyKey)}
+                    aria-controls={
+                      selected.includes(m.vocabularyKey)
+                        ? "trend-" + m.vocabularyKey
+                        : undefined
+                    }
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onToggle(m.vocabularyKey);
+                    }}
+                    aria-pressed={selected.includes(m.vocabularyKey)}
+                    aria-disabled={
+                      (limitReached && !selected.includes(m.vocabularyKey)) ||
+                      undefined
+                    }
+                    aria-label={`${m.label}: ${m.value} ${m.unit}, ${statusLabel[m.status]}, reference ${m.min} to ${m.max}. ${selected.includes(m.vocabularyKey) ? "Collapse trend" : "Expand trend"}`}
+                    className="flex min-h-11 w-full flex-col items-start justify-center rounded-lg text-left [overflow-wrap:anywhere]"
                   >
-                    {statusLabel[m.status]}
-                  </span>
-                </button>
-              </td>
-              <td className="text-sm sm:py-2.5 sm:font-medium">{m.label}</td>
-              <td className="data-value sm:py-2.5 sm:text-sm sm:font-semibold">
-                {m.value}
-              </td>
-              <td className="data-value text-muted text-xs sm:py-2.5">
-                {m.min} – {m.max}
-              </td>
-              <td className="text-muted text-xs sm:py-2.5 sm:pr-4">{m.unit}</td>
-            </tr>
+                    <span className="text-sm font-semibold">{m.label}</span>
+                    <span className="text-muted mt-0.5 text-xs">{m.unit}</span>
+                  </button>
+                </td>
+                <td className="border-t border-zinc-900/5 px-3 py-2.5 sm:px-6">
+                  <div className="mx-auto max-w-md">
+                    <RangeBar
+                      value={m.value}
+                      min={m.min}
+                      max={m.max}
+                      status={m.status}
+                      readingLabel={statusLabel[m.status]}
+                    />
+                  </div>
+                </td>
+              </tr>
+              {selected.includes(m.vocabularyKey) && renderTrend && (
+                <tr id={"trend-" + m.vocabularyKey}>
+                  <td
+                    colSpan={2}
+                    className="bg-zinc-50 px-1 pb-2 sm:px-3 sm:pb-3"
+                  >
+                    {renderTrend(m.vocabularyKey)}
+                  </td>
+                </tr>
+              )}
+            </Fragment>
           ))}
         </tbody>
       </table>
