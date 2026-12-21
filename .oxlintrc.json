@@ -44,7 +44,6 @@
     "build/**",
     "next-env.d.ts",
     "coverage/**",
-    ".open-next/**",
     "tools/oxlint/anti-slop/**"
   ],
   "rules": {

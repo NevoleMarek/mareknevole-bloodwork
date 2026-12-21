@@ -51,9 +51,6 @@ next-env.d.ts
 /AGENTS.md
 /CLAUDE.md
 
-# OpenNext build output
-.open-next/
-
 # Local Cloudflare development state
 .wrangler/
 
