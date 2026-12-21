@@ -34,11 +34,11 @@ Use a complete Apple Health export. Preview with `bun run import:activity ~/Down
 
 Sleep stages are assigned to a wake date using noon-to-noon local days. Period averages include recorded nights or days only. Stage totals can differ from the older total-sleep series, which groups by sample start date. Active energy uses the highest rate across overlapping intervals, excludes intervals without duration and omits the incomplete export day. These estimates can differ from Apple Health's device prioritization. Workouts use the recorded duration and start date. Charts show calendar weeks starting Monday or calendar months, clipped at the selected period boundaries.
 
-## Rollout and rollback
+## Production
 
-Production uses a separate Alchemy stack named `BloodworkStatic` and a Worker named `bloodwork-static`. Keep the old stack and its D1 and KV resources intact. Before first cutover, check for changes since the private D1 backup and reconcile any new rows. Review the Cloudflare plan with `bun run plan:production`. Confirm the existing custom domain can transfer to the new Worker. Do not destroy the previous stack to release the domain.
+Merging to `main` runs the production checks and deploys `out/` to `bloodwork.mareknevole.com` through the `BloodworkStatic` Alchemy stack and the `bloodwork-static` Worker. The GitHub production environment supplies `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Review the deployment plan locally with `bun run plan:production`.
 
-The main branch deployment workflow uses the Cloudflare account ID and API token. Publishing the branch exposes the checked-in JSON. After approval and deployment, verify the custom domain, health JSON and trend files. To roll back, reassign the domain to the original bloodwork Worker with its existing bindings.
+After deployment, verify the homepage, `/health.json` and a biomarker chart. To roll back a static release, revert the affected change through a pull request and let the production workflow redeploy.
 
 ## Chart trends
 
