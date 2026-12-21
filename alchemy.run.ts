@@ -1,5 +1,5 @@
 import * as Alchemy from "alchemy";
-import * as Cloudflare from "alchemy/Cloudflare";
+import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Effect from "effect/Effect";
 
 export default Alchemy.Stack(
@@ -9,8 +9,8 @@ export default Alchemy.Stack(
     state: Cloudflare.state(),
   },
   Effect.gen(function* () {
-    const stack = yield* Alchemy.Stack;
-    const isProduction = stack.stage === "prod";
+    const stage = yield* Alchemy.Stage;
+    const isProduction = stage === "prod";
     const site = yield* Cloudflare.Website.StaticSite("Website", {
       name: isProduction ? "bloodwork-static" : undefined,
       command: "bun run build",
